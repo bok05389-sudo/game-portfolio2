@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cyber Strike - Hack the Beast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="star-canvas"></canvas>
+
+    <div class="game-wrapper">
+        <div class="header">
+            <h1 class="title">CYBER STRIKE</h1>
+            <div class="stats-container">
+                <div class="stat">WORDS: <span id="word-count">0</span></div>
+                <div class="stat">TIME: <span id="time-left">60</span>s</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <a href="../gamelobby2.1/index.html" class="neon-btn">⬅ Back</a>
+            <button id="start-btn" class="neon-btn play-btn">Initiate Hack</button>
+        </div>
+
+        <div class="battle-arena">
+            <!-- Monster Visual -->
+            <div class="monster-container">
+                <div class="monster" id="monster">
+                    <div class="eye"></div>
+                    <div class="core"></div>
+                    <div class="shield" id="monster-shield"></div>
+                </div>
+            </div>
+
+            <!-- HP Bar -->
+            <div class="hp-bar-container">
+                <div class="hp-label">BEAST INTEGRITY: <span id="hp-text">100%</span></div>
+                <div class="hp-bar-outer">
+                    <div class="hp-bar-inner" id="hp-bar"></div>
+                </div>
+            </div>
+
+            <!-- Typing Interface -->
+            <div class="typing-interface">
+                <div class="word-display" id="word-display">
+                    <span class="typed">CYBER</span><span class="untyped">STRIKE</span>
+                </div>
+                <div class="input-hint">Type the word to deal damage!</div>
+                <!-- Hidden input for mobile keyboard support -->
+                <input type="text" id="hidden-input" class="hidden-input" autocomplete="off" autocorrect="off" spellcheck="false">
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="game-over-modal" class="modal hidden">
+        <div class="glass-panel">
+            <h2 id="modal-title">HACK SUCCESSFUL</h2>
+            <p id="modal-desc">The beast was neutralized.</p>
+            <p>Words typed: <span id="final-words">0</span></p>
+            <button id="restart-btn" class="neon-btn">Restart Simulation</button>
+        </div>
+    </div>
+
+    <script src="../stars.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

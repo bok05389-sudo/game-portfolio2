@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Starry Memory - Cosmic Match</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="star-canvas"></canvas>
+
+    <div class="game-container">
+        <div class="header">
+            <h1 class="title">Memory Match</h1>
+            <div class="stats">
+                <div class="stat-box">
+                    <span>MOVES</span>
+                    <strong id="moves">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>MATCHES</span>
+                    <strong id="matches">0/8</strong>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <a href="../gamelobby2.1/index.html" class="neon-btn">⬅ Back</a>
+            <button id="restart-btn" class="neon-btn">Restart</button>
+        </div>
+
+        <div class="board-container">
+            <div class="memory-board" id="memory-board">
+                <!-- Cards injected here -->
+            </div>
+        </div>
+
+        <div id="win-screen" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <h2>Universe Conquered!</h2>
+                <p>You matched all cards in <span id="final-moves"></span> moves!</p>
+                <button id="play-again-btn" class="neon-btn" style="margin-top: 2rem;">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../stars.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

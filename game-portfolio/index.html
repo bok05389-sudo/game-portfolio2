@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Starry Game Universe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 共享的星空背景 -->
+    <canvas id="star-canvas"></canvas>
+
+    <!-- 设置按钮 -->
+    <button id="settings-btn" class="glass-btn settings-toggle" title="设置 (Settings)">
+        ⚙️
+    </button>
+
+    <!-- 游戏大厅内容区 -->
+    <div class="lobby-container">
+        <h1 class="lobby-title">Game Universe 2.0</h1>
+        <p class="lobby-subtitle">Choose your destination</p>
+        
+        <!-- 悬浮石头/卡片区域 -->
+        <div class="stones-universe">
+            <!-- 游戏 1：俄罗斯方块 -->
+            <a href="tetris/index.html" class="floating-stone stone-tetris" style="--delay: 0s;">
+                <div class="stone-content">
+                    <div class="stone-icon">🧩</div>
+                    <h3>Tetris</h3>
+                    <p>霓虹星空版</p>
+                </div>
+            </a>
+
+            <!-- 游戏 2：五子棋 -->
+            <a href="gomoku/index.html" class="floating-stone stone-gomoku" style="--delay: 1.2s;">
+                <div class="stone-content">
+                    <div class="stone-icon">☯️</div>
+                    <h3>Gomoku</h3>
+                    <p>霓虹双人对战</p>
+                </div>
+            </a>
+
+            <!-- 游戏 3：贪吃蛇 -->
+            <a href="snake/index.html" class="floating-stone stone-snake" style="--delay: 2.5s;">
+                <div class="stone-content">
+                    <div class="stone-icon">🐍</div>
+                    <h3>Snake</h3>
+                    <p>荧光星空版</p>
+                </div>
+            </a>
+
+            <!-- 游戏 4：2048 (新) -->
+            <a href="2048/index.html" class="floating-stone stone-2048" style="--delay: 0.5s;">
+                <div class="stone-content">
+                    <div class="stone-icon">🔢</div>
+                    <h3>2048</h3>
+                    <p>赛博朋克版</p>
+                </div>
+            </a>
+
+            <!-- 游戏 5：星空记忆 (新) -->
+            <a href="memory/index.html" class="floating-stone stone-memory" style="--delay: 1.8s;">
+                <div class="stone-content">
+                    <div class="stone-icon">🎴</div>
+                    <h3>Memory</h3>
+                    <p>星空卡牌翻转</p>
+                </div>
+            </a>
+
+            <!-- 游戏 6：太空扫雷 (新) -->
+            <a href="minesweeper/index.html" class="floating-stone stone-minesweeper" style="--delay: 3.1s;">
+                <div class="stone-content">
+                    <div class="stone-icon">💣</div>
+                    <h3>Minesweeper</h3>
+                    <p>太空排雷探险</p>
+                </div>
+            </a>
+
+            <!-- 游戏 7：打砖块 (新) -->
+            <a href="breakout/index.html" class="floating-stone stone-breakout" style="--delay: 0.8s;">
+                <div class="stone-content">
+                    <div class="stone-icon">☄️</div>
+                    <h3>Breakout</h3>
+                    <p>能量盾反弹</p>
+                </div>
+            </a>
+
+            <!-- 游戏 8：太空侵略者 (新) -->
+            <a href="invaders/index.html" class="floating-stone stone-invaders" style="--delay: 1.5s;">
+                <div class="stone-content">
+                    <div class="stone-icon">🛸</div>
+                    <h3>Invaders</h3>
+                    <p>星际舰队防卫</p>
+                </div>
+            </a>
+
+            <!-- 游戏 9：横版跑酷 (新) -->
+            <a href="runner/index.html" class="floating-stone stone-runner" style="--delay: 2.2s;">
+                <div class="stone-content">
+                    <div class="stone-icon">🪐</div>
+                    <h3>Runner</h3>
+                    <p>荒星逃亡</p>
+                </div>
+            </a>
+
+            <!-- 游戏 10：打地鼠 (新) -->
+            <a href="whack/index.html" class="floating-stone stone-whack" style="--delay: 2.9s;">
+                <div class="stone-content">
+                    <div class="stone-icon">👾</div>
+                    <h3>Alien Whack</h3>
+                    <p>外星寄生虫</p>
+                </div>
+            </a>
+
+            <!-- 游戏 11：打字游戏 (新) -->
+            <a href="typing/index.html" class="floating-stone stone-typing" style="--delay: 0.5s;">
+                <div class="stone-content">
+                    <div class="stone-icon">⌨️</div>
+                    <h3>Cyber Strike</h3>
+                    <p>骇客协议破解</p>
+                </div>
+            </a>
+
+            <!-- 待定游戏 12 -->
+            <div class="floating-stone stone-tbd" style="--delay: 1.2s;">
+                <div class="stone-content">
+                    <div class="stone-icon">🔒</div>
+                    <h3>Zone 12</h3>
+                    <p>Coming Soon</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置弹窗 -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <h2>设置 Settings</h2>
+            <div class="settings-options">
+                <div class="setting-item">
+                    <label>音效 (Sound)</label>
+                    <input type="checkbox" checked class="toggle-switch">
+                </div>
+                <div class="setting-item">
+                    <label>音乐 (Music)</label>
+                    <input type="checkbox" checked class="toggle-switch">
+                </div>
+            </div>
+            <button id="close-settings" class="neon-btn">关闭</button>
+        </div>
+    </div>
+
+    <script src="stars.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

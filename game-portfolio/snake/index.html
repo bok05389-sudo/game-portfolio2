@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Snake - Starry Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Starry Sky Canvas -->
+    <canvas id="star-canvas"></canvas>
+
+    <div class="app-container">
+        <!-- Back to Lobby Button -->
+        <a href="../gamelobby/index.html" class="back-btn glass-panel-inner">
+            <span>←</span> 大厅
+        </a>
+
+        <div class="game-wrapper glass-panel">
+            <div class="header-panel">
+                <h1 class="game-title">SNAKE</h1>
+                <div class="score-board glass-panel-inner">
+                    得分: <span id="score">0</span>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="game-board-container">
+                    <canvas id="snake-board" width="400" height="400"></canvas>
+                    
+                    <div id="game-over-modal" class="modal hidden">
+                        <h2>GAME OVER</h2>
+                        <p>最终得分: <span id="final-score" class="digital-text">0</span></p>
+                        <button id="restart-btn" class="neon-btn">再来一局</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mobile-controls">
+                <button class="control-btn" id="btn-up">↑</button>
+                <div class="control-row">
+                    <button class="control-btn" id="btn-left">←</button>
+                    <button class="control-btn" id="btn-down">↓</button>
+                    <button class="control-btn" id="btn-right">→</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../stars.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

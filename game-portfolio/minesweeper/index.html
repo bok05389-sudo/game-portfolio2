@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Space Minesweeper - Danger Zone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="star-canvas"></canvas>
+
+    <div class="game-container">
+        <div class="header">
+            <h1 class="title">MINESWEEPER</h1>
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <span class="icon">💣</span>
+                    <strong id="mines-count">10</strong>
+                </div>
+                <div class="face-btn" id="reset-btn">😎</div>
+                <div class="stat-box">
+                    <span class="icon">⏱️</span>
+                    <strong id="timer">000</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <a href="../gamelobby2.1/index.html" class="neon-btn">⬅ Back</a>
+            <select id="difficulty" class="glass-select">
+                <option value="easy">Easy (9x9, 10)</option>
+                <option value="medium">Medium (16x16, 40)</option>
+                <option value="hard">Hard (16x30, 99)</option>
+            </select>
+        </div>
+
+        <div class="board-container">
+            <div id="mines-board" class="mines-board">
+                <!-- Cells will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏结束/胜利弹窗 -->
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <h2 id="result-title">Mission Failed</h2>
+            <p id="result-msg">You hit a space mine!</p>
+            <button id="play-again-btn" class="neon-btn" style="margin-top: 1.5rem;">Try Again</button>
+        </div>
+    </div>
+
+    <script src="../stars.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
